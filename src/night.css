@@ -63,3 +63,30 @@ dialog p { color: #b7c0bc; }
   .session-copy h3 { font-size: 13px; }
   .session-copy p { font-size: 11px; }
 }
+
+main { min-height: 100svh; isolation: isolate; }
+.workspace { position: static; display: grid; grid-template-columns: 230px minmax(0, 1fr) 230px; min-height: 100svh; max-width: none; margin: 0; padding: 90px 36px 120px; overflow: visible; border-radius: 0; isolation: auto; pointer-events: none; }
+.device-stage { position: static; height: auto; margin: 0; }
+.scene { position: fixed; inset: 0; z-index: -1; pointer-events: auto; }
+.controls { pointer-events: auto; background: #151b20b8; max-height: calc(100svh - 210px); overflow-y: auto; }
+.orbit-tools { position: fixed; top: 24px; bottom: auto; z-index: 2; pointer-events: auto; }
+.under-device { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); margin: 0; z-index: 2; }
+.preset-label, .balance-note { display: none; }
+.presets { background: #182027c9; backdrop-filter: blur(16px); }
+.session-bar { position: fixed; right: 36px; bottom: 28px; z-index: 2; width: auto; margin: 0; padding: 8px; gap: 14px; background: #182027c9; backdrop-filter: blur(16px); }
+.session-copy, .session-icon { display: none; }
+.timer { margin-left: 8px; }
+@media (max-width: 1000px) {
+  .workspace { grid-template-columns: 200px minmax(0, 1fr) 200px; padding-inline: 20px; }
+  .session-bar { right: 20px; }
+  .under-device { left: 20px; transform: none; }
+}
+@media (max-width: 720px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 55svh 12px 20px; min-height: 100svh; }
+  .device-stage { position: static; grid-row: auto; height: 0; margin: 0; }
+  .scene { position: fixed; z-index: -1; }
+  .controls { grid-row: 2; max-height: none; background: #151b20d9; }
+  .under-device { position: relative; bottom: auto; left: auto; transform: none; margin: 4px auto 16px; }
+  .session-bar { position: relative; right: auto; bottom: auto; width: fit-content; margin: 0 auto 20px; flex-wrap: nowrap; }
+  .timer { margin-left: 8px; }
+}

@@ -22,7 +22,7 @@ export default function Scene({ power, brightness, warmth, rotating, temperature
     scene.background = new THREE.Color('#101419');
     scene.fog = new THREE.FogExp2('#101419', 0.035);
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(4.8, 4.1, 10.5);
+    camera.position.set(0, 3, 11.5);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 1.05, 0);
     controls.enableDamping = true;
