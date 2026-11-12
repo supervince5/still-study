@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Sun, Thermometer, AudioLines, Power, MoveUpRight, Pause, Play, RotateCcw, X, SlidersHorizontal, ArrowUpRight, LampDesk, Moon, BookOpen } from 'lucide-react';
 import Scene from './Scene';
 import './style.css';
+import './night.css';
 
 const defaults = { power: true, brightness: 72, warmth: 4000, temperature: 23.4, noise: 38 };
 function Slider({ label, value, min, max, step = 1, unit, onChange, ends, disabled = false }) {
@@ -32,7 +33,7 @@ function App() {
   return <>
     <header className="header"><a className="wordmark" href="#" aria-label="Still home"><span className="brand-icon">s</span>still<span className="brand-dot">.</span></a><nav aria-label="Main navigation"><button className={!panel ? 'nav-active' : ''} onClick={() => setPanel(null)}>Your space</button><button onClick={() => setPanel('about')}>The idea <ArrowUpRight size={13}/></button></nav><span className="demo-pill"><i/>Prototype · simulated data</span></header>
     <main>
-      <section className="intro"><div className="eyebrow">A LITTLE SPACE. A LOT MORE FOCUS.</div><h1>Make room for <span>clear thinking.</span></h1><p>A calmer study space starts with the little things.</p></section>
+      <section className="intro"><h1>Make room for <span>clear thinking.</span></h1><p>A calmer study space starts with the little things.</p></section>
       <section className="workspace" aria-label="Device controls and 3D preview">
         <aside className="controls left-controls"><div className="section-label"><Sun size={16}/>YOUR LIGHT</div><div className="power-row"><div><h2>Set the mood.</h2><span>{power ? 'Your light is on' : 'Your light is off'}</span></div><button className={`power-switch ${power ? 'on' : ''}`} role="switch" aria-checked={power} aria-label="Lamp power" onClick={() => update('power', !power)}><Power size={17}/></button></div><Slider label="Brightness" value={brightness} unit="%" min={0} max={100} onChange={v => update('brightness', v)} ends={['Soft', 'Bright']} disabled={!power}/><Slider label="Light temperature" value={warmth} unit=" K" min={2700} max={6500} step={100} onChange={v => update('warmth', v)} ends={['Warm', 'Cool']} disabled={!power}/><p className="control-note">Small adjustments.<br/>A space that feels like yours.</p></aside>
         <div className="device-stage"><div className={`halo ${power ? '' : 'off'}`} style={{ opacity: power ? brightness / 180 : 0 }}/><span className="model-label"><i/> STILL ONE <span>/ 01</span></span><Scene {...settings} rotating={rotating} lux={lux}/><div className="orbit-tools"><span className="drag-hint">Drag to explore</span><span className="tool-divider"/><button aria-label={rotating ? 'Pause rotation' : 'Resume rotation'} title={rotating ? 'Pause rotation' : 'Resume rotation'} onClick={() => setRotating(r => !r)}>{rotating ? <Pause size={14}/> : <Play size={14}/>}</button><button aria-label="Reset settings" title="Reset settings" onClick={() => { setSettings(defaults); setPreset('Everyday'); }}><RotateCcw size={14}/></button></div></div>
